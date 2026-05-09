@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Иман & Бегайым - 23.06.2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            font-family: "Pacifico", cursive;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #faf7f0 0%, #f5f1ea 100%);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+             background-image:url("/Предложка.JPG") ;
+             background-size: contain;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            background-repeat: no-repeat;
+           
+        }
+
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hearts" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><text x="10" y="15" text-anchor="middle" fill="rgba(255,255,255,0.1)" font-size="12">♥</text></pattern></defs><rect width="100" height="100" fill="url(%23hearts)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .photo-placeholder {
+            width: 200px;
+            height: 280px;
+            background: rgba(255,255,255,0.2);
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2;
+            position: relative;
+        }
+
+        .names {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: -10px;
+            margin-top: 200px;
+            z-index: 2;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            
+        }
+
+        .date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            z-index: 2;
+            position: relative;
+            opacity: 0.9;
+            color: #000;
+        
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 40px 30px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #d4a574;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: #d4a574;
+            margin: 10px auto;
+        }
+
+        .welcome-text {
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Calendar */
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            max-width: 300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .calendar-header {
+            font-weight: 600;
+            color: #d4a574;
+            padding: 10px 0;
+        }
+
+        .calendar-day {
+            padding: 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day.highlight {
+            background: #d4a574;
+            color: white;
+            transform: scale(1.2);
+            position: relative;
+        }
+
+        .calendar-day.highlight::after {
+            content: '♥';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 12px;
+            color: #ff6b6b;
+        }
+
+        /* Location */
+        .location-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .location-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #020202;
+            margin-bottom: 10px;
+            display: flex;
+            text-align: center;
+        }
+
+        .map-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #d4a574, #e8c5a0);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+            display: flex;
+            justify-content: center;
+        }
+
+        .map-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Timing */
+        .timing {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Dress Code */
+        .dress-code-text {
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .color-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .color-beige { background: #A6765F; }
+        .color-cream { background: #D6A087; }
+        .color-sage { background: #EBC8B8; }
+      
+        /* Wishes */
+        .wishes-text {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .underline-input {
+  border: none;
+  border-bottom: 2px solid #d4a574;  /* 👈 линия снизу */
+  padding: 8px 4px;
+  outline: none;
+  font-size: 16px;
+  background: transparent;
+  width: 100%
+}
+
+.underline-input::placeholder {
+  color: #d4a574; /* цвет текста плейсхолдера */
+}
+        /* Countdown */
+        .countdown-section {
+            background-image: url("/фоторук.JPG");
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+             height: 300px;
+             background-size: cover;
+        }
+
+        .countdown-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .countdown-title {
+            color: white;
+           
+            margin-top: 215px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .countdown-item {
+            text-align: center;
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            min-width: 80px;
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Form */
+        .form-section {
+            background: #fafafa;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #d4a574;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #f0f0f0;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #d4a574;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #d4a574, #e8c5a0);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Final Message */
+        .final-message {
+            background: linear-gradient(135deg, #d4a574, #e8c5a0);
+            color: white;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+.imgbb{
+    background-image: url("/момент.jpg");
+}
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero {
+                height: 75vh;
+                padding: 20px;
+            }
+
+            .names {
+                font-size: 3rem;
+            }
+
+            .date {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .photo-placeholder {
+                width: 150px;
+                height: 210px;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .countdown-item {
+                padding: 15px;
+                min-width: 70px;
+            }
+
+            .countdown-number {
+                font-size: 2rem;
+            }
+
+            .color-palette {
+                gap: 10px;
+            }
+
+            .color-circle {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .names {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .countdown-item {
+                padding: 10px;
+                min-width: 60px;
+            }
+
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+
+            .color-circle {
+                width: 55px;
+                height: 55px;
+            }
+        }
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+           
+            <h1 class="names">Иман & Бегайым</h1>
+            <p class="date">24.08.2025</p>
+        </section>
+
+        <!-- Welcome -->
+        <section class="section backphoto">
+            <p class="welcome-text">
+                Дорогие друзья и близкие!<br><br>
+                С радостью приглашаем Вас на самое важное событие в нашей жизни — день нашей свадьбы.
+                Мы будем счастливы разделить с вами этот тёплый, светлый и семейный праздник.
+            </p>
+        </section>
+
+        <!-- Calendar -->
+      <section class="section">
+    <h2 class="section-title">Июнь</h2>
+
+    <div class="calendar">
+        <div class="calendar-header">Пн</div>
+        <div class="calendar-header">Вт</div>
+        <div class="calendar-header">Ср</div>
+        <div class="calendar-header">Чт</div>
+        <div class="calendar-header">Пт</div>
+        <div class="calendar-header">Сб</div>
+        <div class="calendar-header">Вс</div>
+
+        <!-- 1 июня 2026 — Понедельник -->
+        <div class="calendar-day">1</div>
+        <div class="calendar-day">2</div>
+        <div class="calendar-day">3</div>
+        <div class="calendar-day">4</div>
+        <div class="calendar-day">5</div>
+        <div class="calendar-day">6</div>
+        <div class="calendar-day">7</div>
+
+        <div class="calendar-day">8</div>
+        <div class="calendar-day">9</div>
+        <div class="calendar-day">10</div>
+        <div class="calendar-day">11</div>
+        <div class="calendar-day">12</div>
+        <div class="calendar-day">13</div>
+        <div class="calendar-day">14</div>
+
+        <div class="calendar-day">15</div>
+        <div class="calendar-day">16</div>
+        <div class="calendar-day">17</div>
+        <div class="calendar-day">18</div>
+        <div class="calendar-day">19</div>
+        <div class="calendar-day">20</div>
+        <div class="calendar-day">21</div>
+
+        <div class="calendar-day">22</div>
+        <div class="calendar-day highlight">23</div>
+        <div class="calendar-day">24</div>
+        <div class="calendar-day">25</div>
+        <div class="calendar-day">26</div>
+        <div class="calendar-day">27</div>
+        <div class="calendar-day">28</div>
+
+        <div class="calendar-day">29</div>
+        <div class="calendar-day">30</div>
+    </div>
+</section>
+
+        <!-- Location -->
+        <section class="section">
+            <h2 class="section-title">Место проведения</h2>
+            <img src="location_pin_place_map_address_placeholder_icon_149099.png" alt="" style="width: 30px;display: flex;justify-content: center;margin: 0 auto;;">
+            <div class="location-info">
+                <span>
+                    
+                    Ресторан "Ак Чатыр", </div>
+                <a href="https://2gis.kg/bishkek/firm/70000001081657090?m=74.581269%2C42.769794%2F16" class="map-btn" target="_blank">Посмотреть на карте</a>
+                </span>
+        </section>
+
+        <!-- Timing -->
+        <section class="section">
+            <h2 class="section-title">Тайминг</h2>
+            <div class="timing">
+                <span>16:00</span>
+           <span>
+            <img src="clock_time_5025.png" alt="" style="width: 30px;">
+           </span>
+                <span>Сбор гостей</span>
+            </div>
+        </section>
+
+        <!-- Dress Code -->
+   
+        </section>
+
+        <!-- Wishes -->
+        <section class="section" style="text-align: center; align-items: center;">
+            <h2 class="section-title">Пожелания</h2>
+               <img src="gift_icon-icons.com_48294.png" alt="" style="width: 30px;">
+            <div class="wishes-text">
+
+       
+                Ваше присутствие на нашей свадьбе — это уже большой подарок для нас. Мы будем рады, если вы не станете утруждать себя поисками подарка, а просто сделаете вклад в бюджет нашей молодой семьи.<br><br>
+                
+              <br>
+            </div>
+        </section>
+
+        <!-- Countdown -->
+        <section class="section countdown-section" style="height: 425px;">
+            <div class="countdown-bg"></div>
+            <h2 class="section-title countdown-title">До свадьбы осталось</h2>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">0</span>
+                    <span class="countdown-label">Дней</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">0</span>
+                    <span class="countdown-label">Часов</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">0</span>
+                    <span class="countdown-label">Минут</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">0</span>
+                    <span class="countdown-label">Секунд</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guest Form -->
+        <section class="section form-section">
+            <h2 class="section-title">Анкета гостя</h2>
+            <form id="guestForm"   action="https://formspree.io/f/xaqvpano"
+  method="POST">
+                <div class="form-group" >
+                    <div class="form-title">Ваше имя?</div>
+                    <input type="text" placeholder="Имя" class="underline-input" name="Имя">
+            
+<br>
+<br>
+<br>
+                    <div class="form-title">Пожалуйста, подтвердите свое присутствие</div>
+                    <div class="form-title">Сможете ли вы прийти?</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="Сможете прийти?" value="Да">
+                            <span>Да, обязательно буду</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="можете прийти?" value="Нет">
+                            <span>К сожалению, не смогу</span>
+                        </label>
+                    </div>
+                </div>
+
+            
+
+                <button type="submit" class="submit-btn">Отправить</button>
+            </form>
+        </section>
+
+        <!-- Final Message -->
+        <section class="section final-message">
+            <p>МЫ С РАДОСТЬЮ БУДЕМ ВАС ЖДАТЬ!</p>
+
+          
+        </section>
+          
+    </div>
+
+   <script>
+    // Countdown Timer
+    function updateCountdown() {
+
+        // 23 июня 2026 в 17:00
+        const weddingDate = new Date('2026-06-23T17:00:00').getTime();
+
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+        document.getElementById('seconds').textContent = seconds;
+
+        if (distance < 0) {
+            document.getElementById('countdown').innerHTML =
+                '<div class="countdown-item"><span class="countdown-number">♥</span><span class="countdown-label">С днем свадьбы!</span></div>';
+        }
+    }
+
+    // Update countdown every second
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Handle single selection for attendance checkboxes
+    document.querySelectorAll('input[name="attendance"]').forEach(checkbox => {
+        checkbox.addEventListener('change', function () {
+            if (this.checked) {
+                document.querySelectorAll('input[name="attendance"]').forEach(cb => {
+                    if (cb !== this) cb.checked = false;
+                });
+            }
+        });
+    });
+</script>
+    <div class="container">
+            <img class="imgbb" src="/момент.jpg" alt="" width="100%" height="100%">
+          </div>
+</body>
+</html>
